@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="image/logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+<link rel="icon" type="image/png" sizes="16x16" href="logo.png">
+<link rel="apple-touch-icon" sizes="180x180" href=" logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym & Fitness Calculator Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+          * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a3a, #0d1520);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #00c9ff, #92fe9d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            color: #a0b3c6;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .calculator-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            padding: 14px 28px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #b0c4de;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tab-btn:hover {
+            background: rgba(0, 201, 255, 0.15);
+            color: #00c9ff;
+            transform: translateY(-3px);
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(90deg, #00c9ff, #92fe9d);
+            color: #0d1520;
+            box-shadow: 0 5px 15px rgba(0, 201, 255, 0.3);
+        }
+        
+        .calculator-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 500px;
+            margin-bottom: 30px;
+        }
+        
+        .calculator {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .calculator.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .calculator h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #00c9ff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .calculator h2 i {
+            background: rgba(0, 201, 255, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #b0c4de;
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .input-field {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .input-field input, .input-field select {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-field input:focus, .input-field select:focus {
+            outline: none;
+            border-color: #00c9ff;
+            box-shadow: 0 0 0 2px rgba(0, 201, 255, 0.2);
+        }
+        
+        .input-field input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .unit {
+            position: relative;
+        }
+        
+        .unit::after {
+            content: attr(data-unit);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .calculate-btn {
+            background: linear-gradient(90deg, #00c9ff, #92fe9d);
+            color: #0d1520;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 30px auto;
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 201, 255, 0.3);
+        }
+        
+        .result-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            border-left: 5px solid #00c9ff;
+            display: none;
+        }
+        
+        .result-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .result-container h3 {
+            color: #92fe9d;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .result-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .result-box h4 {
+            color: #b0c4de;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .result-box p {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00c9ff;
+        }
+        
+        .result-box .sub-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+        }
+        
+        .interpretation {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(146, 254, 157, 0.1);
+            border-radius: 10px;
+            color: #b0c4de;
+            line-height: 1.6;
+        }
+        
+        .bmi-category {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .category {
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 120px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .category.active {
+            background: rgba(0, 201, 255, 0.2);
+            border: 2px solid #00c9ff;
+        }
+        
+        .category-name {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .category-range {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #a0b3c6;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .calculator-container {
+                padding: 25px;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .input-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .input-field {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-dumbbell"></i> Gym & Fitness Calculator Hub</h1>
+            <p>BMI, body fat %, calorie needs, protein intake, and workout calorie burn—all in one place with a clean UI</p>
+        </header>
+        
+        <div class="calculator-tabs">
+            <button class="tab-btn active" data-calc="bmi">
+                <i class="fas fa-weight-scale"></i> BMI Calculator
+            </button>
+            <button class="tab-btn" data-calc="bodyfat">
+                <i class="fas fa-percentage"></i> Body Fat %
+            </button>
+            <button class="tab-btn" data-calc="calorie">
+                <i class="fas fa-fire"></i> Calorie Needs
+            </button>
+            <button class="tab-btn" data-calc="protein">
+                <i class="fas fa-drumstick-bite"></i> Protein Intake
+            </button>
+            <button class="tab-btn" data-calc="workout">
+                <i class="fas fa-person-running"></i> Workout Calories
+            </button>
+        </div>
+        
+        <div class="calculator-container">
+            <!-- BMI Calculator -->
+            <div class="calculator active" id="bmi-calc">
+                <h2><i class="fas fa-weight-scale"></i> BMI Calculator</h2>
+                <p style="margin-bottom: 25px; color: #b0c4de;">Body Mass Index (BMI) is a measure of body fat based on your weight in relation to your height.</p>
+                
+                <div class="input-group">
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="height">Height</label>
+                            <div class="unit" data-unit="cm">
+                                <input type="number" id="height" placeholder="Enter your height" min="50" max="250" step="0.1">
+                            </div>
+                        </div>
+                        <div class="input-field">
+                            <label for="weight">Weight</label>
+                            <div class="unit" data-unit="kg">
+                                <input type="number" id="weight" placeholder="Enter your weight" min="20" max="300" step="0.1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="calculate-btn" id="calculate-bmi">
+                    <i class="fas fa-calculator"></i> Calculate BMI
+                </button>
+                
+                <div class="result-container" id="bmi-result">
+                    <h3>Your BMI Results</h3>
+                    <div class="result-grid">
+                        <div class="result-box">
+                            <h4>BMI Value</h4>
+                            <p id="bmi-value">--</p>
+                            <div class="sub-text">kg/m²</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Category</h4>
+                            <p id="bmi-category">--</p>
+                            <div class="sub-text">Health Status</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Healthy Weight Range</h4>
+                            <p id="healthy-range">--</p>
+                            <div class="sub-text">for your height</div>
+                        </div>
+                    </div>
+                    
+                    <div class="interpretation" id="bmi-interpretation">
+                        BMI interpretation will appear here after calculation.
+                    </div>
+                    
+                    <div class="bmi-category">
+                        <div class="category" id="underweight">
+                            <div class="category-name">Underweight</div>
+                            <div class="category-range">&lt; 18.5</div>
+                        </div>
+                        <div class="category" id="normal">
+                            <div class="category-name">Normal</div>
+                            <div class="category-range">18.5 - 24.9</div>
+                        </div>
+                        <div class="category" id="overweight">
+                            <div class="category-name">Overweight</div>
+                            <div class="category-range">25 - 29.9</div>
+                        </div>
+                        <div class="category" id="obese">
+                            <div class="category-name">Obese</div>
+                            <div class="category-range">≥ 30</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Body Fat Calculator -->
+            <div class="calculator" id="bodyfat-calc">
+                <h2><i class="fas fa-percentage"></i> Body Fat Percentage Calculator</h2>
+                <p style="margin-bottom: 25px; color: #b0b4de;">Estimate your body fat percentage based on your gender, weight, and waist measurement.</p>
+                
+                <div class="input-group">
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="gender">Gender</label>
+                            <select id="gender">
+                                <option value="male" style="color: black;">Male</option>
+                                <option value="female" style="color: black;">Female</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="bf-weight">Weight</label>
+                            <div class="unit" data-unit="kg">
+                                <input type="number" id="bf-weight" placeholder="Enter your weight" min="20" max="300" step="0.1">
+                            </div>
+                        </div>
+                        <div class="input-field">
+                            <label for="waist">Waist Circumference</label>
+                            <div class="unit" data-unit="cm">
+                                <input type="number" id="waist" placeholder="Enter waist size" min="50" max="200" step="0.1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="calculate-btn" id="calculate-bodyfat">
+                    <i class="fas fa-calculator"></i> Calculate Body Fat %
+                </button>
+                
+                <div class="result-container" id="bodyfat-result">
+                    <h3>Your Body Fat Results</h3>
+                    <div class="result-grid">
+                        <div class="result-box">
+                            <h4>Body Fat %</h4>
+                            <p id="bodyfat-value">--</p>
+                            <div class="sub-text">Percentage</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Category</h4>
+                            <p id="bodyfat-category">--</p>
+                            <div class="sub-text">Health Status</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Fat Mass</h4>
+                            <p id="fat-mass">--</p>
+                            <div class="sub-text">kg of fat</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Lean Mass</h4>
+                            <p id="lean-mass">--</p>
+                            <div class="sub-text">kg of muscle & bone</div>
+                        </div>
+                    </div>
+                    
+                    <div class="interpretation" id="bodyfat-interpretation">
+                        Body fat interpretation will appear here after calculation.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Calorie Needs Calculator -->
+            <div class="calculator" id="calorie-calc">
+                <h2><i class="fas fa-fire"></i> Daily Calorie Needs Calculator</h2>
+                <p style="margin-bottom: 25px; color: #b0b4de;">Calculate your daily calorie needs based on your age, gender, weight, height, and activity level.</p>
+                
+                <div class="input-group">
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="cal-gender">Gender</label>
+                            <select id="cal-gender">
+                                <option value="male" style="color: black;">Male</option>
+                                <option value="female" style="color: black;">Female</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="age">Age</label>
+                            <div class="unit" data-unit="years">
+                                <input type="number" id="age" placeholder="Enter your age" min="15" max="80" step="1">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="cal-height">Height</label>
+                            <div class="unit" data-unit="cm">
+                                <input type="number" id="cal-height" placeholder="Enter your height" min="100" max="250" step="0.1">
+                            </div>
+                        </div>
+                        <div class="input-field">
+                            <label for="cal-weight">Weight</label>
+                            <div class="unit" data-unit="kg">
+                                <input type="number" id="cal-weight" placeholder="Enter your weight" min="30" max="300" step="0.1">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="activity">Activity Level</label>
+                            <select id="activity">
+                                <option value="1.2" style="color: black;">Sedentary (little or no exercise)</option>
+                                <option value="1.375" style="color: black;">Lightly active (light exercise 1-3 days/week)</option>
+                                <option value="1.55" style="color: black;">Moderately active (moderate exercise 3-5 days/week)</option>
+                                <option value="1.725" style="color: black;">Very active (hard exercise 6-7 days/week)</option>
+                                <option value="1.9" style="color: black;">Extra active (very hard exercise & physical job)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="calculate-btn" id="calculate-calorie">
+                    <i class="fas fa-calculator"></i> Calculate Calorie Needs
+                </button>
+                
+                <div class="result-container" id="calorie-result">
+                    <h3>Your Daily Calorie Needs</h3>
+                    <div class="result-grid">
+                        <div class="result-box">
+                            <h4>Maintenance</h4>
+                            <p id="maintenance-calories">--</p>
+                            <div class="sub-text">Maintain weight</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Weight Loss</h4>
+                            <p id="loss-calories">--</p>
+                            <div class="sub-text">Lose 0.5 kg/week</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Extreme Weight Loss</h4>
+                            <p id="extreme-loss-calories">--</p>
+                            <div class="sub-text">Lose 1 kg/week</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Weight Gain</h4>
+                            <p id="gain-calories">--</p>
+                            <div class="sub-text">Gain 0.5 kg/week</div>
+                        </div>
+                    </div>
+                    
+                    <div class="interpretation" id="calorie-interpretation">
+                        Calorie needs interpretation will appear here after calculation.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Protein Intake Calculator -->
+            <div class="calculator" id="protein-calc">
+                <h2><i class="fas fa-drumstick-bite"></i> Protein Intake Calculator</h2>
+                <p style="margin-bottom: 25px; color: #b0b4de;">Calculate your recommended daily protein intake based on your weight, activity level, and fitness goals.</p>
+                
+                <div class="input-group">
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="protein-weight">Weight</label>
+                            <div class="unit" data-unit="kg">
+                                <input type="number" id="protein-weight" placeholder="Enter your weight" min="30" max="300" step="0.1">
+                            </div>
+                        </div>
+                        <div class="input-field">
+                            <label for="protein-activity">Activity Level</label>
+                            <select id="protein-activity">
+                                <option value="0.8" style="color: black;">Sedentary (little or no exercise)</option>
+                                <option value="1.0" style="color: black;">Lightly active (light exercise 1-3 days/week)</option>
+                                <option value="1.3"  style="color: black;" >Moderately active (moderate exercise 3-5 days/week)</option>
+                                <option value="1.6" style="color: black;">Very active (hard exercise 6-7 days/week)</option>
+                                <option value="2.0" style="color: black;">Athlete/bodybuilder (intense daily training)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="protein-goal">Fitness Goal</label>
+                            <select id="protein-goal">
+                                <option value="maintain" style="color: black;">Maintain muscle mass</option>
+                                <option value="build" style="color: black;">Build muscle mass</option>
+                                <option value="lose" style="color: black;">Lose fat while preserving muscle</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="calculate-btn" id="calculate-protein">
+                    <i class="fas fa-calculator"></i> Calculate Protein Intake
+                </button>
+                
+                <div class="result-container" id="protein-result">
+                    <h3>Your Protein Intake Recommendations</h3>
+                    <div class="result-grid">
+                        <div class="result-box">
+                            <h4>Daily Protein</h4>
+                            <p id="daily-protein">--</p>
+                            <div class="sub-text">grams per day</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Per Meal (4 meals)</h4>
+                            <p id="meal-protein">--</p>
+                            <div class="sub-text">grams per meal</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Calories from Protein</h4>
+                            <p id="protein-calories">--</p>
+                            <div class="sub-text">kcal from protein</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Weekly Total</h4>
+                            <p id="weekly-protein">--</p>
+                            <div class="sub-text">grams per week</div>
+                        </div>
+                    </div>
+                    
+                    <div class="interpretation" id="protein-interpretation">
+                        Protein intake interpretation will appear here after calculation.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Workout Calorie Burn Calculator -->
+            <div class="calculator" id="workout-calc">
+                <h2><i class="fas fa-person-running"></i> Workout Calorie Burn Calculator</h2>
+                <p style="margin-bottom: 25px; color: #b0b4de;">Estimate how many calories you burn during different types of workouts based on your weight and duration.</p>
+                
+                <div class="input-group">
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="workout-weight">Weight</label>
+                            <div class="unit" data-unit="kg">
+                                <input type="number" id="workout-weight" placeholder="Enter your weight" min="30" max="300" step="0.1">
+                            </div>
+                        </div>
+                        <div class="input-field">
+                            <label for="workout-type">Workout Type</label>
+                            <select id="workout-type">
+                                <option value="8" style="color: black;">Walking (moderate pace)</option>
+                                <option value="10"style="color: black;">Running (10 min/mile)</option>
+                                <option value="12" style="color: black;">Running (8 min/mile)</option>
+                                <option value="7" style="color: black;">Cycling (leisurely)</option>
+                                <option value="14" style="color: black;">Cycling (vigorous)</option>
+                                <option value="5" style="color: black;">Weight Training (light)</option>
+                                <option value="8" style="color: black;">Weight Training (vigorous)</option>
+                                <option value="6" style="color: black;">Swimming (moderate)</option>
+                                <option value="10" style="color: black;">Swimming (vigorous)</option>
+                                <option value="3" style="color: black;">Yoga</option>
+                                <option value="7" style="color: black;">Aerobics</option>
+                                <option value="12" style="color: black;">HIIT Training</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="duration">Duration</label>
+                            <div class="unit" data-unit="minutes">
+                                <input type="number" id="duration" placeholder="Enter duration" min="5" max="300" step="1" value="60">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="calculate-btn" id="calculate-workout">
+                    <i class="fas fa-calculator"></i> Calculate Calories Burned
+                </button>
+                
+                <div class="result-container" id="workout-result">
+                    <h3>Your Workout Calorie Burn</h3>
+                    <div class="result-grid">
+                        <div class="result-box">
+                            <h4>Calories Burned</h4>
+                            <p id="calories-burned">--</p>
+                            <div class="sub-text">Total calories</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Calories per Minute</h4>
+                            <p id="calories-per-minute">--</p>
+                            <div class="sub-text">Calories/min</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Equivalent to</h4>
+                            <p id="equivalent">--</p>
+                            <div class="sub-text">Food comparison</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Weekly (3 sessions)</h4>
+                            <p id="weekly-burn">--</p>
+                            <div class="sub-text">Calories per week</div>
+                        </div>
+                    </div>
+                    
+                    <div class="interpretation" id="workout-interpretation">
+                        Workout calorie burn interpretation will appear here after calculation.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Gym & Fitness Calculator Hub © 2026 | CodeWithSufyan. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+   <script>
+      // Tab switching functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const calculators = document.querySelectorAll('.calculator');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all tabs and calculators
+                tabBtns.forEach(tab => tab.classList.remove('active'));
+                calculators.forEach(calc => calc.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                btn.classList.add('active');
+                
+                // Show corresponding calculator
+                const calcId = btn.getAttribute('data-calc') + '-calc';
+                document.getElementById(calcId).classList.add('active');
+            });
+        });
+        
+        // BMI Calculator
+        document.getElementById('calculate-bmi').addEventListener('click', calculateBMI);
+        
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('height').value) / 100; // Convert cm to m
+            const weight = parseFloat(document.getElementById('weight').value);
+            
+            if (!height || !weight || height <= 0 || weight <= 0) {
+                alert("Please enter valid height and weight values.");
+                return;
+            }
+            
+            const bmi = weight / (height * height);
+            const bmiValue = bmi.toFixed(1);
+            
+            // Determine BMI category
+            let category, interpretation, healthyMin, healthyMax;
+            
+            if (bmi < 18.5) {
+                category = "Underweight";
+                interpretation = "You are underweight. Consider gaining weight through a balanced diet with adequate calories and strength training to build muscle mass.";
+            } else if (bmi >= 18.5 && bmi <= 24.9) {
+                category = "Normal Weight";
+                interpretation = "Congratulations! Your weight is within the normal range. Maintain this healthy weight with a balanced diet and regular exercise.";
+            } else if (bmi >= 25 && bmi <= 29.9) {
+                category = "Overweight";
+                interpretation = "You are overweight. Consider losing weight through a calorie-controlled diet and increased physical activity to reduce health risks.";
+            } else {
+                category = "Obese";
+                interpretation = "You are in the obese category. It's recommended to consult a healthcare professional for a weight management plan to reduce health risks.";
+            }
+            
+            // Calculate healthy weight range for height
+            healthyMin = (18.5 * height * height).toFixed(1);
+            healthyMax = (24.9 * height * height).toFixed(1);
+            
+            // Update UI
+            document.getElementById('bmi-value').textContent = bmiValue;
+            document.getElementById('bmi-category').textContent = category;
+            document.getElementById('healthy-range').textContent = `${healthyMin} - ${healthyMax} kg`;
+            document.getElementById('bmi-interpretation').textContent = interpretation;
+            
+            // Highlight the appropriate BMI category
+            document.querySelectorAll('.category').forEach(cat => cat.classList.remove('active'));
+            document.getElementById(category.toLowerCase().replace(' ', '')).classList.add('active');
+            
+            // Show result container
+            document.getElementById('bmi-result').classList.add('active');
+        }
+        
+        // Body Fat Calculator
+        document.getElementById('calculate-bodyfat').addEventListener('click', calculateBodyFat);
+        
+        function calculateBodyFat() {
+            const gender = document.getElementById('gender').value;
+            const weight = parseFloat(document.getElementById('bf-weight').value);
+            const waist = parseFloat(document.getElementById('waist').value);
+            
+            if (!weight || !waist || weight <= 0 || waist <= 0) {
+                alert("Please enter valid weight and waist measurements.");
+                return;
+            }
+            
+            // Simplified body fat calculation (using U.S. Navy method approximation)
+            let bodyFatPercentage;
+            if (gender === 'male') {
+                bodyFatPercentage = (86.010 * Math.log10(waist - 70) - 70.041 * Math.log10(weight) + 36.76) / 1.2;
+            } else {
+                bodyFatPercentage = (163.205 * Math.log10(waist + 100 - weight) - 97.684 * Math.log10(weight) - 78.387) / 1.2;
+            }
+            
+            // Ensure reasonable values
+            bodyFatPercentage = Math.max(5, Math.min(50, bodyFatPercentage));
+            
+            // Determine category
+            let category, interpretation;
+            if (gender === 'male') {
+                if (bodyFatPercentage < 8) {
+                    category = "Essential Fat";
+                } else if (bodyFatPercentage >= 8 && bodyFatPercentage < 19) {
+                    category = "Athletic";
+                } else if (bodyFatPercentage >= 19 && bodyFatPercentage < 25) {
+                    category = "Fitness";
+                } else if (bodyFatPercentage >= 25 && bodyFatPercentage < 30) {
+                    category = "Acceptable";
+                } else {
+                    category = "Obese";
+                }
+            } else {
+                if (bodyFatPercentage < 14) {
+                    category = "Essential Fat";
+                } else if (bodyFatPercentage >= 14 && bodyFatPercentage < 24) {
+                    category = "Athletic";
+                } else if (bodyFatPercentage >= 24 && bodyFatPercentage < 31) {
+                    category = "Fitness";
+                } else if (bodyFatPercentage >= 31 && bodyFatPercentage < 36) {
+                    category = "Acceptable";
+                } else {
+                    category = "Obese";
+                }
+            }
+            
+            // Calculate fat mass and lean mass
+            const fatMass = (weight * bodyFatPercentage / 100).toFixed(1);
+            const leanMass = (weight - parseFloat(fatMass)).toFixed(1);
+            
+            interpretation = `A body fat percentage of ${bodyFatPercentage.toFixed(1)}% is considered "${category}" for ${gender === 'male' ? 'men' : 'women'}. This means you have approximately ${fatMass} kg of fat and ${leanMass} kg of lean mass (muscle, bones, organs, etc.).`;
+            
+            // Update UI
+            document.getElementById('bodyfat-value').textContent = bodyFatPercentage.toFixed(1) + "%";
+            document.getElementById('bodyfat-category').textContent = category;
+            document.getElementById('fat-mass').textContent = fatMass + " kg";
+            document.getElementById('lean-mass').textContent = leanMass + " kg";
+            document.getElementById('bodyfat-interpretation').textContent = interpretation;
+            
+            // Show result container
+            document.getElementById('bodyfat-result').classList.add('active');
+        }
+        
+        // Calorie Needs Calculator
+        document.getElementById('calculate-calorie').addEventListener('click', calculateCalorieNeeds);
+        
+        function calculateCalorieNeeds() {
+            const gender = document.getElementById('cal-gender').value;
+            const age = parseFloat(document.getElementById('age').value);
+            const height = parseFloat(document.getElementById('cal-height').value);
+            const weight = parseFloat(document.getElementById('cal-weight').value);
+            const activity = parseFloat(document.getElementById('activity').value);
+            
+            if (!age || !height || !weight || age <= 0 || height <= 0 || weight <= 0) {
+                alert("Please enter valid age, height, and weight values.");
+                return;
+            }
+            
+            // Calculate BMR using Mifflin-St Jeor Equation
+            let bmr;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+            
+            // Calculate TDEE (Total Daily Energy Expenditure)
+            const tdee = bmr * activity;
+            
+            // Calculate calorie needs for different goals
+            const maintenance = Math.round(tdee);
+            const loss = Math.round(tdee - 500);
+            const extremeLoss = Math.round(tdee - 1000);
+            const gain = Math.round(tdee + 500);
+            
+            interpretation = `Based on your inputs, your body burns approximately ${Math.round(bmr)} calories per day at complete rest (BMR). With your activity level, you need about ${maintenance} calories daily to maintain your current weight. To lose 0.5 kg per week, aim for ${loss} calories per day. To gain 0.5 kg per week, aim for ${gain} calories per day.`;
+            
+            // Update UI
+            document.getElementById('maintenance-calories').textContent = maintenance;
+            document.getElementById('loss-calories').textContent = loss;
+            document.getElementById('extreme-loss-calories').textContent = extremeLoss;
+            document.getElementById('gain-calories').textContent = gain;
+            document.getElementById('calorie-interpretation').textContent = interpretation;
+            
+            // Show result container
+            document.getElementById('calorie-result').classList.add('active');
+        }
+        
+        // Protein Intake Calculator
+        document.getElementById('calculate-protein').addEventListener('click', calculateProtein);
+        
+        function calculateProtein() {
+            const weight = parseFloat(document.getElementById('protein-weight').value);
+            const activity = parseFloat(document.getElementById('protein-activity').value);
+            const goal = document.getElementById('protein-goal').value;
+            
+            if (!weight || weight <= 0) {
+                alert("Please enter a valid weight.");
+                return;
+            }
+            
+            // Adjust multiplier based on goal
+            let goalMultiplier = 1.0;
+            if (goal === 'build') goalMultiplier = 1.2;
+            if (goal === 'lose') goalMultiplier = 1.1;
+            
+            // Calculate protein needs
+            const dailyProtein = Math.round(weight * activity * goalMultiplier);
+            const mealProtein = Math.round(dailyProtein / 4);
+            const proteinCalories = dailyProtein * 4; // 4 calories per gram of protein
+            const weeklyProtein = dailyProtein * 7;
+            
+            // Create interpretation
+            let goalText = "";
+            if (goal === 'maintain') goalText = "maintain your muscle mass";
+            if (goal === 'build') goalText = "build muscle mass";
+            if (goal === 'lose') goalText = "lose fat while preserving muscle mass";
+            
+            interpretation = `To ${goalText}, you should aim for approximately ${dailyProtein} grams of protein per day. This is about ${mealProtein} grams per meal if you eat 4 meals per day. Protein provides ${proteinCalories} calories daily, which is about ${Math.round(proteinCalories / 2500 * 100)}% of a typical 2500-calorie diet.`;
+            
+            // Update UI
+            document.getElementById('daily-protein').textContent = dailyProtein + " g";
+            document.getElementById('meal-protein').textContent = mealProtein + " g";
+            document.getElementById('protein-calories').textContent = proteinCalories + " kcal";
+            document.getElementById('weekly-protein').textContent = weeklyProtein + " g";
+            document.getElementById('protein-interpretation').textContent = interpretation;
+            
+            // Show result container
+            document.getElementById('protein-result').classList.add('active');
+        }
+        
+        // Workout Calorie Burn Calculator
+        document.getElementById('calculate-workout').addEventListener('click', calculateWorkoutCalories);
+        
+        function calculateWorkoutCalories() {
+            const weight = parseFloat(document.getElementById('workout-weight').value);
+            const workoutType = parseFloat(document.getElementById('workout-type').value);
+            const duration = parseFloat(document.getElementById('duration').value);
+            
+            if (!weight || !duration || weight <= 0 || duration <= 0) {
+                alert("Please enter valid weight and duration values.");
+                return;
+            }
+            
+            // Calculate calories burned (MET * weight in kg * duration in hours)
+            // MET values are approximated in the workoutType value
+            const caloriesBurned = Math.round(workoutType * weight * (duration / 60));
+            const caloriesPerMinute = (caloriesBurned / duration).toFixed(1);
+            const weeklyBurn = caloriesBurned * 3;
+            
+            // Determine food equivalent
+            let equivalent;
+            if (caloriesBurned < 200) equivalent = "1 banana";
+            else if (caloriesBurned < 300) equivalent = "1 chocolate bar";
+            else if (caloriesBurned < 400) equivalent = "1 slice of pizza";
+            else if (caloriesBurned < 500) equivalent = "1 hamburger";
+            else equivalent = "1 large meal";
+            
+            interpretation = `During this ${duration}-minute workout, you burned approximately ${caloriesBurned} calories, which is equivalent to ${caloriesPerMinute} calories per minute. If you do this workout 3 times per week, you'll burn about ${weeklyBurn} calories weekly from exercise alone.`;
+            
+            // Update UI
+            document.getElementById('calories-burned').textContent = caloriesBurned + " kcal";
+            document.getElementById('calories-per-minute').textContent = caloriesPerMinute + " kcal/min";
+            document.getElementById('equivalent').textContent = equivalent;
+            document.getElementById('weekly-burn').textContent = weeklyBurn + " kcal";
+            document.getElementById('workout-interpretation').textContent = interpretation;
+            
+            // Show result container
+            document.getElementById('workout-result').classList.add('active');
+        }
+        
+        // Initialize with some sample data and calculate BMI on load
+        window.onload = function() {
+            // Set sample values
+            document.getElementById('height').value = 175;
+            document.getElementById('weight').value = 70;
+            document.getElementById('bf-weight').value = 70;
+            document.getElementById('waist').value = 85;
+            document.getElementById('age').value = 30;
+            document.getElementById('cal-height').value = 175;
+            document.getElementById('cal-weight').value = 70;
+            document.getElementById('protein-weight').value = 70;
+            document.getElementById('workout-weight').value = 70;
+            
+            // Calculate BMI on load
+            calculateBMI();
+        };
+   </script>
+</body>
+</html>

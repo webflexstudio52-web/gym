@@ -1,0 +1,324 @@
+  * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a3a, #0d1520);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #00c9ff, #92fe9d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            color: #a0b3c6;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .calculator-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            padding: 14px 28px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #b0c4de;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tab-btn:hover {
+            background: rgba(0, 201, 255, 0.15);
+            color: #00c9ff;
+            transform: translateY(-3px);
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(90deg, #00c9ff, #92fe9d);
+            color: #0d1520;
+            box-shadow: 0 5px 15px rgba(0, 201, 255, 0.3);
+        }
+        
+        .calculator-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 500px;
+            margin-bottom: 30px;
+        }
+        
+        .calculator {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .calculator.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .calculator h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #00c9ff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .calculator h2 i {
+            background: rgba(0, 201, 255, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #b0c4de;
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .input-field {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .input-field input, .input-field select {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-field input:focus, .input-field select:focus {
+            outline: none;
+            border-color: #00c9ff;
+            box-shadow: 0 0 0 2px rgba(0, 201, 255, 0.2);
+        }
+        
+        .input-field input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .unit {
+            position: relative;
+        }
+        
+        .unit::after {
+            content: attr(data-unit);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .calculate-btn {
+            background: linear-gradient(90deg, #00c9ff, #92fe9d);
+            color: #0d1520;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 30px auto;
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 201, 255, 0.3);
+        }
+        
+        .result-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            border-left: 5px solid #00c9ff;
+            display: none;
+        }
+        
+        .result-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .result-container h3 {
+            color: #92fe9d;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .result-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .result-box h4 {
+            color: #b0c4de;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .result-box p {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00c9ff;
+        }
+        
+        .result-box .sub-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+        }
+        
+        .interpretation {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(146, 254, 157, 0.1);
+            border-radius: 10px;
+            color: #b0c4de;
+            line-height: 1.6;
+        }
+        
+        .bmi-category {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .category {
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 120px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .category.active {
+            background: rgba(0, 201, 255, 0.2);
+            border: 2px solid #00c9ff;
+        }
+        
+        .category-name {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .category-range {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #a0b3c6;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .calculator-container {
+                padding: 25px;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .input-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .input-field {
+                min-width: 100%;
+            }
+        }
